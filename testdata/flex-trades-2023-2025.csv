@@ -1,0 +1,7 @@
+"ClientAccountID","AssetClass","CurrencyPrimary","Symbol","ISIN","TradeDate","SettleDateTarget","Buy/Sell","Quantity","TradePrice","Proceeds","IBCommission","IBCommissionCurrency","FifoPnlRealized","LevelOfDetail"
+"U0000000","STK","USD","TEST","US9999999991","20230301","20230303","BUY","10","100","-1000","-1","USD","0","EXECUTION"
+"U0000000","CASH","USD","USD.PLN","","20230301","20230303","BUY","1000","4.4","-4400","-2","USD","0","EXECUTION"
+"U0000000","STK","USD","TEST","US9999999991","20240201","20240205","SELL","-3","110","330","-1","USD","28.7","EXECUTION"
+"U0000000","STK","USD","TEST","US9999999991","20240531","20240603","BUY","10","120","-1200","-1","USD","0","EXECUTION"
+"U0000000","STK","USD","TEST","US9999999991","20250106","20250107","SELL","-15","150","2250","-1","USD","587.5","EXECUTION"
+"U0000000","STK","USD","TEST","US9999999991","20250106","20250107","SELL","-7","150","1050","0","USD","349.3","CLOSED_LOT"

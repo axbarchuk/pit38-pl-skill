@@ -1,0 +1,12 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Period,"January 1, 2025 - December 31, 2025"
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2025-03-14,TEST(US9999999991) Cash Dividend USD 1.00 per Share (Ordinary Dividend),10
+Dividends,Data,Total,,,10
+Withholding Tax,Header,Currency,Date,Description,Amount,Code
+Withholding Tax,Data,USD,2025-03-14,TEST(US9999999991) Cash Dividend USD 1.00 per Share - US Tax,-1.5,
+Withholding Tax,Data,Total,,,-1.5,
+Interest,Header,Currency,Date,Description,Amount
+Interest,Data,USD,2025-02-04,USD Credit Interest for Jan-2025,5
+Interest,Data,USD,2025-03-04,USD Debit Interest for Feb-2025,-0.4
+Interest,Data,Total,,,4.6

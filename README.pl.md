@@ -27,7 +27,7 @@ Wymagania: Python 3.9+ (tylko biblioteka standardowa) oraz dostęp do internetu,
 
 ## Jak używać
 
-1. Dane są w `~/fin-reporting-pl` (albo we wskazanym folderze). Nie trzeba go tworzyć ani wypełniać ręcznie — skill sam rozłoży pliki:
+1. Przy pierwszym uruchomieniu skill zapyta, w jakim folderze trzymać Twoje dane (dowolny, poza folderem skilla), i zapamięta go w `~/.config/pit38-pl/data-root`. Nie trzeba go wypełniać ręcznie — skill sam rozłoży pliki:
    ```
    profile.md                          profil: NIP/PESEL, data rezydencji, podmiot IBKR, urząd skarbowy
    data/flex-trades-<rok>.csv          transakcje z Flex Query za wszystkie lata od pierwszego zakupu
@@ -50,7 +50,8 @@ Dane osobowe (wyciągi, profil, raporty) są przechowywane wyłącznie w folderz
 ## Ręczne uruchomienie
 
 ```bash
-python3 ~/.claude/skills/pit38-pl/pit38.py --data ~/fin-reporting-pl/data --year 2025 --out ~/fin-reporting-pl/output/2025
+DATA="$(cat ~/.config/pit38-pl/data-root)"   # albo ścieżka do Twojego folderu z danymi
+python3 ~/.claude/skills/pit38-pl/pit38.py --data "$DATA/data" --year 2025 --out "$DATA/output/2025"
 ```
 
 Opcja `--date-basis trade` liczy według daty zawarcia transakcji zamiast daty rozliczenia. Opcja `--skip-reconcile` pomija porównanie z IBKR. Używaj jej tylko świadomie: raport odnotuje, że porównanie zostało pominięte.
@@ -66,3 +67,7 @@ Test działa na danych syntetycznych, a oczekiwany wynik został policzony ręcz
 ## Zastrzeżenie
 
 Część kwestii jest interpretowana niejednolicie: data rozliczenia czy data transakcji, kraj w PIT/ZG, pierwszy rok rezydencji. Skill oznacza je w raporcie. To narzędzie do obliczeń, a nie porada podatkowa.
+
+## Licencja
+
+[MIT](LICENSE).

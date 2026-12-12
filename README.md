@@ -27,7 +27,7 @@ git clone https://github.com/axbarchuk/pit38-pl-skill.git ~/.claude/skills/pit38
 
 ## Як користуватися
 
-1. Дані лежать у `~/fin-reporting-pl` (або в папці, яку назвете). Створювати й заповнювати її вручну не треба — скіл сам розкладе файли:
+1. Під час першого запуску скіл спитає, в якій папці тримати ваші дані (будь-яка, поза папкою скіла), і запам'ятає її в `~/.config/pit38-pl/data-root`. Заповнювати її вручну не треба — скіл сам розкладе файли:
    ```
    profile.md                           профіль: NIP/PESEL, дата резидентності, юр. особа IBKR, urząd skarbowy
    data/flex-trades-<рік>.csv           угоди з Flex Query, за всі роки з першої покупки
@@ -50,7 +50,8 @@ git clone https://github.com/axbarchuk/pit38-pl-skill.git ~/.claude/skills/pit38
 ## Ручний запуск розрахунку
 
 ```bash
-python3 ~/.claude/skills/pit38-pl/pit38.py --data ~/fin-reporting-pl/data --year 2025 --out ~/fin-reporting-pl/output/2025
+DATA="$(cat ~/.config/pit38-pl/data-root)"   # або шлях до вашої папки з даними
+python3 ~/.claude/skills/pit38-pl/pit38.py --data "$DATA/data" --year 2025 --out "$DATA/output/2025"
 ```
 
 Опція `--date-basis trade` рахує за датою угоди замість дати розрахунку. Опція `--skip-reconcile` пропускає звірку з IBKR; використовуйте її лише свідомо, бо звіт це покаже.
@@ -66,3 +67,7 @@ cd ~/.claude/skills/pit38-pl && python3 -m unittest -v test_pit38
 ## Застереження
 
 Деякі питання податкова трактує неоднозначно: дата розрахунку чи дата угоди, країна в PIT/ZG, оподаткування в перший рік резидентності. Скіл позначає такі місця у звіті. Це інструмент для розрахунку, а не податкова консультація.
+
+## Ліцензія
+
+[MIT](LICENSE).

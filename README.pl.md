@@ -13,6 +13,8 @@ Skill w formacie [Agent Skills](https://agentskills.io) (`SKILL.md`): działa w 
 
 **Czego nie robi:** nie składa zeznania ani nie płaci za użytkownika. Nie obejmuje wynagrodzeń ani JDG (PIT-36/36L/37/28). Nie jest doradztwem podatkowym.
 
+**Ograniczenia:** jedno konto IBKR na jeden folder danych; dywidendy z odliczeniem podatku — na razie tylko z USA (dla innych krajów skrypt zatrzyma się i poprosi o dodanie stawki z umowy); sprzedaży i dywidend sprzed daty rezydencji skrypt nie odcina — skill o to zapyta.
+
 ## Instalacja
 
 ```bash
@@ -25,7 +27,7 @@ Wymagania: Python 3.9+ (tylko biblioteka standardowa) oraz dostęp do internetu,
 
 ## Jak używać
 
-1. Utwórz folder na dane. Domyślnie jest to `~/fin-reporting-pl`:
+1. Dane są w `~/fin-reporting-pl` (albo we wskazanym folderze). Nie trzeba go tworzyć ani wypełniać ręcznie — skill sam rozłoży pliki:
    ```
    profile.md                          profil: NIP/PESEL, data rezydencji, podmiot IBKR, urząd skarbowy
    data/flex-trades-<rok>.csv          transakcje z Flex Query za wszystkie lata od pierwszego zakupu
@@ -36,11 +38,12 @@ Wymagania: Python 3.9+ (tylko biblioteka standardowa) oraz dostęp do internetu,
 3. **Przy pierwszym uruchomieniu** skill sprawdza, czego brakuje, i krok po kroku wyjaśnia, co dostarczyć i skąd to wziąć: konfigurację Flex Query w IBKR, pobranie Activity Statement oraz dane do profilu.
 4. Skill sprawdza na podatki.gov.pl aktualny formularz, numery pól i terminy, uruchamia obliczenia i objaśnia wynik.
 5. Wynik trafia do `output/<rok>/`:
-   - `report.md`: wartości pól PIT-38 i PIT/ZG, kwota do zapłaty oraz lista kroków;
+   - `report.md`: kwoty do części C/D i G PIT-38 oraz PIT/ZG, kwota do zapłaty, wynik porównania z IBKR;
    - `sales_fifo.csv`: sprzedaże i dopasowane zakupy według FIFO;
    - `dividends_interest.csv`: dywidendy, odsetki i podatek zapłacony za granicą;
-   - `nbp_rates.csv`: użyte kursy NBP z numerem tabeli.
-6. Zeznanie składasz w e-Urzędzie Skarbowym i płacisz podatek samodzielnie według listy kroków.
+   - `nbp_rates.csv`: użyte kursy NBP z numerem tabeli;
+   - `podannya.md`: lista kroków zapłaty i złożenia z numerami pól (poz.), mikrorachunkiem, datami i numerami UPO; prowadzi ją skill.
+6. Zeznanie składasz w e-Urzędzie Skarbowym i płacisz podatek samodzielnie — skill podpowiada każdy krok.
 
 Dane osobowe (wyciągi, profil, raporty) są przechowywane wyłącznie w folderze danych i nigdy nie trafiają do tego repozytorium.
 
